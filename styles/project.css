@@ -1,203 +1,162 @@
 #projectSection {
-  width: min(88%, 1260px);
-  min-height: 60svh;
-  height: auto;
+  box-sizing: border-box;
+  width: min(92%, 1260px);
+  margin-inline: auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(22rem, auto);
-  align-items: stretch;
-  gap: clamp(0.75rem, 1.25vw, 1rem);
-  margin-inline: auto;
+  gap: 14px;
 }
 
 #projectSection .projectPost {
-  width: 100%;
-  min-width: 0;
-  min-height: 22rem;
-  height: auto;
-  box-sizing: border-box;
-  overflow: hidden;
-  border-radius: 15px;
-  border: 1px solid rgba(120, 120, 120, 0.18);
-  display: flex;
-  align-items: stretch;
-  color: inherit;
-  text-decoration: none;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-#projectSection .projectPost:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 0, 0, 0.35);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-}
-
-#projectSection .left {
-  flex: 0 0 37%;
-  min-width: 0;
-  height: auto;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-}
-
-#projectSection .left picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-#projectSection .right {
-  flex: 1 1 0;
-  width: auto;
-  height: auto;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: clamp(1rem, 1.6vw, 1.6rem);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(0.65rem, 1vw, 0.9rem);
+  min-width: 0;
+  padding: clamp(16px, 2.85vw, 24px);
+  background: white;
+  color: #18191c;
+  text-decoration: none;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px #16243b08, 0 0 0 1px #16243b04;
 }
 
-#projectSection .right p {
-  margin: 0;
+#projectSection .projectPost:is(:hover, :focus-visible) {
+  box-shadow: 0 8px 22px #16243b1c, 0 0 0 1px #16243b12;
 }
 
-#projectSection .right p:first-child {
-  font-size: clamp(1.2rem, 1.75vw, 1.9rem);
-  font-weight: 700;
-  line-height: 1.1;
-  text-wrap: balance;
+#projectSection .projectPost:focus-visible {
+  outline: 2px solid #2357a7;
+  outline-offset: 3px;
 }
 
-#projectSection .right p:nth-child(2) {
-  color: rgba(0, 0, 0, 0.68);
-  font-size: clamp(0.94rem, calc(0.8rem + 0.45vw), 1.2rem);
+@media (prefers-reduced-motion: no-preference) {
+  #projectSection .projectPost {
+    transition: translate 220ms var(--motion-ease), box-shadow 220ms ease;
+  }
+
+  html.motion-ready #projectSection.active .projectPost {
+    animation: project-card-fade-in 650ms var(--motion-ease) backwards;
+    animation-delay: var(--project-delay, 0ms);
+  }
+
+  #projectSection .projectPost:nth-child(2) { --project-delay: 75ms; }
+  #projectSection .projectPost:nth-child(3) { --project-delay: 150ms; }
+  #projectSection .projectPost:nth-child(4) { --project-delay: 225ms; }
+  #projectSection .projectPost:nth-child(5) { --project-delay: 300ms; }
+  #projectSection .projectPost:nth-child(6) { --project-delay: 375ms; }
+
+  html.motion-ready #projectSection:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.motion-ready #projectSection.active .projectPost:focus-visible {
+    animation: none;
+  }
+
+  @keyframes project-card-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #projectSection .projectPost:hover {
+    translate: 0 -4px;
+  }
+}
+
+#projectSection .projectIcon {
+  display: block;
+  box-sizing: border-box;
+  object-fit: contain;
+  border-radius: 17px;
+  background: white;
+  box-shadow: 0 0 0 1px #0000000b, 0 3px 7px #1927350b;
+}
+
+#projectSection .projectIcon[src$="code-ninjas.png"] {
+  background: linear-gradient(145deg, #56eeff, #00b5dc);
+  padding: 9px;
+}
+
+#projectSection .projectIcon[src$="commerce.webp"] {
+  object-fit: cover;
+}
+
+#projectSection h3 {
+  margin: 18px 0 7px;
+  font-size: clamp(1.125rem, 3.4vw, 1.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#projectSection p {
+  margin: 0 0 20px;
+  font-size: 0.875rem;
   line-height: 1.45;
-  text-wrap: pretty;
+  color: #575d65;
 }
 
 #projectSection .techStack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  padding: 0;
-  margin: 0;
+  gap: clamp(7px, 1.5vw, 14px);
   list-style: none;
+  margin: auto 0 0;
+  padding: 15px 0 0;
+  border-top: 1px solid #e8eaee;
 }
 
-#projectSection .techStack li {
-  padding: 0.35rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background-color: rgba(0, 0, 0, 0.05);
-  color: rgba(0, 0, 0, 0.76);
-  font-size: clamp(0.68rem, 0.75vw, 0.78rem);
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-#projectSection .projectCardAction {
-  position: relative;
-  display: inline-block;
-  width: fit-content;
-  color: inherit;
-  font-weight: 700;
-  padding-bottom: 0.25rem;
-}
-
-#projectSection .projectCardAction::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 2px;
-  background-color: currentColor;
-  transform: scaleX(0.35);
-  transform-origin: left;
-  transition: transform 180ms ease;
-}
-
-#projectSection .projectPost:hover .projectCardAction::after,
-#projectSection .projectPost:focus-visible .projectCardAction::after {
-  transform: scaleX(1);
-}
-
-#projectSection .projectPost img {
+#projectSection .techStack img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: clamp(18px, 3vw, 23px);
+  height: auto;
+  aspect-ratio: 1;
 }
 
-#projectSection .projectPost img.LargerImagePostCover {
-  object-fit: contain;
-  background-color: #030f10;
-}
-
-#projectSection .projectPost img.CodePathProjectCover {
-  object-fit: contain;
-  background-color: #fff;
-}
-
-@media screen and (max-width: 760px) {
+@media (max-width: 560px) {
   #projectSection {
-    width: min(90%, 42rem);
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: minmax(20rem, auto);
+    gap: 12px;
   }
 
   #projectSection .projectPost {
-    min-height: 20rem;
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: 14px;
   }
 
-  #projectSection .right {
-    padding: clamp(1rem, 4vw, 1.5rem);
-    gap: 0.75rem;
+  #projectSection .projectIcon {
+    grid-row: 1 / 3;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
   }
 
-  #projectSection .right p:first-child {
-    font-size: clamp(1.25rem, 4.8vw, 1.65rem);
+  #projectSection .projectIcon[src$="code-ninjas.png"] {
+    padding: 7px;
   }
 
-  #projectSection .right p:nth-child(2) {
-    font-size: clamp(0.95rem, 3.7vw, 1.1rem);
-  }
-}
-
-@media screen and (max-width: 480px) {
-  #projectSection .projectPost {
-    min-height: 0;
-    flex-direction: column;
+  #projectSection h3 {
+    margin: 0 0 5px;
+    font-size: clamp(1rem, 5.1vw, 1.1875rem);
   }
 
-  #projectSection .left {
-    flex: none;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
+  #projectSection p {
+    margin-bottom: 15px;
   }
 
-  #projectSection .left picture,
-  #projectSection .left img {
-    width: 100%;
-    height: 100%;
+  #projectSection .techStack {
+    grid-column: 1 / -1;
+    gap: clamp(8px, 3.4vw, 13px);
+    padding-top: 13px;
   }
 
-  #projectSection .right {
-    flex: none;
-    width: 100%;
-    padding: 1.1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #projectSection .projectPost,
-  #projectSection .projectCardAction::after {
-    transition-duration: 0.01ms;
+  #projectSection .techStack img {
+    width: 20px;
   }
 }

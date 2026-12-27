@@ -30,7 +30,6 @@ html.motion-ready .reveal.active {
 html.motion-ready #extraInfo #aboutMe-images,
 html.motion-ready #skills h2,
 html.motion-ready #skills .wrapper,
-html.motion-ready #projectSection .projectPost,
 html.motion-ready #experienceSection h2,
 html.motion-ready #experienceSection .timelineItem,
 html.motion-ready #blogSection h2,
@@ -61,14 +60,6 @@ html.motion-ready #contactMe #contactContainer {
   transform: translate3d(0, var(--card-distance), 0);
 }
 
-html.motion-ready #projectSection .projectPost:nth-child(odd) {
-  transform: translate3d(-24px, var(--card-distance), 0);
-}
-
-html.motion-ready #projectSection .projectPost:nth-child(even) {
-  transform: translate3d(24px, var(--card-distance), 0);
-}
-
 html.motion-ready #experienceSection .timelineItem:nth-child(odd) {
   transform: translate3d(-24px, 20px, 0);
 }
@@ -80,7 +71,6 @@ html.motion-ready #experienceSection .timelineItem:nth-child(even) {
 html.motion-ready #extraInfo.active #aboutMe-images,
 html.motion-ready #skills.active h2,
 html.motion-ready #skills.active .wrapper,
-html.motion-ready #projectSection.active .projectPost,
 html.motion-ready #experienceSection.active h2,
 html.motion-ready #experienceSection.active .timelineItem,
 html.motion-ready #blogSection.active h2,
@@ -99,32 +89,26 @@ html.motion-ready #contactMe.active #contactContainer {
   transition-delay: 180ms;
 }
 
-html.motion-ready #projectSection.active .projectPost:nth-child(1),
 html.motion-ready #experienceSection.active .timelineItem:nth-child(1) {
   transition-delay: 0ms;
 }
 
-html.motion-ready #projectSection.active .projectPost:nth-child(2),
 html.motion-ready #experienceSection.active .timelineItem:nth-child(2) {
   transition-delay: 90ms;
 }
 
-html.motion-ready #projectSection.active .projectPost:nth-child(3),
 html.motion-ready #experienceSection.active .timelineItem:nth-child(3) {
   transition-delay: 180ms;
 }
 
-html.motion-ready #projectSection.active .projectPost:nth-child(4),
 html.motion-ready #experienceSection.active .timelineItem:nth-child(4) {
   transition-delay: 270ms;
 }
 
-html.motion-ready #projectSection.active .projectPost:nth-child(5),
 html.motion-ready #experienceSection.active .timelineItem:nth-child(5) {
   transition-delay: 360ms;
 }
 
-html.motion-ready #projectSection .left picture,
 html.motion-ready #aboutMe-imageGrid img,
 html.motion-ready #aboutMe-imageGrid video,
 html.motion-ready .jobPic {
@@ -132,7 +116,6 @@ html.motion-ready .jobPic {
   transition: transform 900ms var(--motion-snap);
 }
 
-html.motion-ready #projectSection.active .left picture,
 html.motion-ready #extraInfo.active #aboutMe-imageGrid img,
 html.motion-ready #extraInfo.active #aboutMe-imageGrid video,
 html.motion-ready #experienceSection.active .jobPic {
@@ -145,14 +128,11 @@ html.motion-ready #experienceSection.active .jobPic {
     --card-distance: 22px;
   }
 
-  html.motion-ready #projectSection .projectPost:nth-child(odd),
-  html.motion-ready #projectSection .projectPost:nth-child(even),
   html.motion-ready #experienceSection .timelineItem:nth-child(odd),
   html.motion-ready #experienceSection .timelineItem:nth-child(even) {
     transform: translate3d(0, var(--card-distance), 0);
   }
 
-  html.motion-ready #projectSection.active .projectPost,
   html.motion-ready #experienceSection.active .timelineItem {
     transform: translate3d(0, 0, 0);
   }
@@ -174,14 +154,12 @@ html.motion-ready #experienceSection.active .jobPic {
   html.motion-ready #extraInfo #aboutMe-images,
   html.motion-ready #skills h2,
   html.motion-ready #skills .wrapper,
-  html.motion-ready #projectSection .projectPost,
   html.motion-ready #experienceSection h2,
   html.motion-ready #experienceSection .timelineItem,
   html.motion-ready #blogSection h2,
   html.motion-ready #blogSection .blogCard,
   html.motion-ready #contactMe h2,
   html.motion-ready #contactMe #contactContainer,
-  html.motion-ready #projectSection .left picture,
   html.motion-ready #aboutMe-imageGrid img,
   html.motion-ready #aboutMe-imageGrid video,
   html.motion-ready .jobPic {
