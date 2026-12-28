@@ -13,7 +13,7 @@
     width: fit-content;
     margin: 0 0 1.75rem;
     padding: 0.45rem 0.75rem;
-    border: 1px solid rgba(120, 120, 120, 0.28);
+    border: var(--card-border);
     border-radius: 999px;
     background-color: rgba(255, 255, 255, 0.5);
     font-size: clamp(1rem, 1.15vw, 1.15rem);
@@ -46,10 +46,10 @@
 
 .tagList span{
     padding: 0.7rem 1.1rem;
-    border: 1px solid rgba(120, 120, 120, 0.24);
+    border: var(--card-border);
     border-radius: 999px;
     background-color: rgba(255, 255, 255, 0.55);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--card-shadow);
     font-size: clamp(1.1rem, 1.3vw, 1.25rem);
     font-weight: 700;
 }

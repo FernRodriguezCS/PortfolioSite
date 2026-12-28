@@ -1,3 +1,10 @@
+/* Softer card border treatment for the blog page (mirrors the home-page tokens at a lighter weight) */
+:root{
+    --card-border: 1px solid rgba(120, 120, 120, 0.12);
+    --card-radius: 15px;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 body{
     margin: 0;
     display: flex;
@@ -16,10 +23,6 @@ body{
     width: 95vw;
     min-height: 85svh;
     height: auto;
-    /* border-radius: 15px;
-    border: 1px solid rgba(120, 120, 120, 0.18);
-    background-color: rgba(255, 255, 255, 0.259);
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); */
     display:flex;
 }
 
@@ -30,10 +33,6 @@ body{
     max-height: 85svh;
     height: auto;
     margin: 1%;
-    /* border: 1px solid rgba(120, 120, 120, 0.18);
-    background-color: rgba(255, 255, 255, 0.259);
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-    border-radius: 15px; */
     overflow-y: scroll;
 }
 
@@ -55,17 +54,17 @@ body{
     padding: 22px;
     color: inherit;
     text-decoration: none;
-    border: 1px solid rgba(120, 120, 120, 0.18);
+    border: var(--card-border);
     background: rgba(255, 255, 255, 0.42);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    border-radius: var(--card-radius);
     transition: box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 #scrollContainer li .CardListLink:focus-visible{
     outline: 3px solid #3347d6;
     outline-offset: 3px;
-    border-radius: 12px;
+    border-radius: var(--card-radius);
 }
 
 #scrollContainer li:hover{
@@ -74,7 +73,7 @@ body{
 
 #scrollContainer li:hover .CardListLink{
     background-color: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 
 #scrollContainer li p{
@@ -107,10 +106,10 @@ body{
     max-height: 85svh;
     height: auto;
     margin: 1%;
-    border: 1px solid rgba(120, 120, 120, 0.18);
+    border: var(--card-border);
     background-color: rgba(255, 255, 255, 0.259);
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    border-radius: var(--card-radius);
     overflow-y: scroll;
 }
 

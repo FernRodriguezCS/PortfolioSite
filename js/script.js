@@ -198,3 +198,62 @@ if (!reduceMotion && hasIntersectionObserver && aboutVideos.length > 0) {
     hasBeenVisible = true;
   });
 }
+// Mario-style "+1 YOU ARE HERE" pop on cards marked data-here-pop
+const herePopCards = document.querySelectorAll("[data-here-pop]");
+let herePopJitterStep = 0;
+let coinAudioCtx = null;
+
+function playCoinDing() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    coinAudioCtx ||= new Ctx();
+    if (coinAudioCtx.state === "suspended") coinAudioCtx.resume();
+    const ctx = coinAudioCtx;
+    const now = ctx.currentTime;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    gain.connect(ctx.destination);
+    [
+      [987.77, 0, 0.09],
+      [1318.51, 0.08, 0.27],
+    ].forEach(([freq, offset, dur]) => {
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      osc.connect(gain);
+      osc.start(now + offset);
+      osc.stop(now + offset + dur);
+    });
+  } catch {
+    // No audio available; the visual pop still plays.
+  }
+}
+
+herePopCards.forEach((card) => {
+  card.addEventListener("click", (event) => {
+    event.preventDefault();
+    const rect = card.getBoundingClientRect();
+    const jitter = ((herePopJitterStep++ % 3) - 1) * 10;
+
+    const pop = document.createElement("span");
+    pop.className = "herePop";
+    pop.setAttribute("aria-hidden", "true");
+    const coin = document.createElement("span");
+    coin.className = "hereCoin";
+    pop.append(coin, document.createTextNode("+1 YOU ARE HERE"));
+
+    const x = event.clientX ? event.clientX - rect.left : rect.width / 2;
+    const y = event.clientY ? event.clientY - rect.top : rect.height / 2;
+    pop.style.left = `${x + jitter}px`;
+    pop.style.top = `${y}px`;
+    card.append(pop);
+
+    playCoinDing();
+
+    const removePop = () => pop.remove();
+    pop.addEventListener("animationend", removePop, { once: true });
+    setTimeout(removePop, reduceMotion ? 700 : 1100);
+  });
+});

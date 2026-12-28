@@ -8,6 +8,7 @@
 }
 
 #projectSection .projectPost {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -15,12 +16,13 @@
   background: white;
   color: #18191c;
   text-decoration: none;
-  border-radius: 20px;
-  box-shadow: 0 2px 5px #16243b08, 0 0 0 1px #16243b04;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
 }
 
 #projectSection .projectPost:is(:hover, :focus-visible) {
-  box-shadow: 0 8px 22px #16243b1c, 0 0 0 1px #16243b12;
+  box-shadow: var(--card-shadow-hover);
 }
 
 #projectSection .projectPost:focus-visible {
@@ -43,6 +45,10 @@
   #projectSection .projectPost:nth-child(4) { --project-delay: 225ms; }
   #projectSection .projectPost:nth-child(5) { --project-delay: 300ms; }
   #projectSection .projectPost:nth-child(6) { --project-delay: 375ms; }
+
+  #projectSection .herePop {
+    animation: here-pop-float 1250ms steps(14, end) forwards;
+  }
 
   html.motion-ready #projectSection:focus-within {
     opacity: 1;
@@ -108,7 +114,7 @@
   list-style: none;
   margin: auto 0 0;
   padding: 15px 0 0;
-  border-top: 1px solid #e8eaee;
+  border-top: var(--card-border);
 }
 
 #projectSection .techStack img {
@@ -158,5 +164,64 @@
 
   #projectSection .techStack img {
     width: 20px;
+  }
+}
+
+/* Mario-style "+1 YOU ARE HERE" pop (spawned by js/script.js) */
+#projectSection .herePop {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: #12b76a;
+  text-shadow: 2px 2px 0 #065f46, 4px 4px 0 rgba(6, 95, 70, 0.35);
+  animation: here-pop-fade 600ms ease-out forwards;
+}
+
+#projectSection .hereCoin {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe873, #ffc93d 55%, #f0a500);
+  border: 2px solid #b8860b;
+  box-shadow: inset 0 0 0 3px #f7b731, 2px 2px 0 rgba(120, 72, 0, 0.45);
+}
+
+@keyframes here-pop-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, calc(-50% - 110px)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 150px)) scale(1);
+  }
+}
+
+@keyframes here-pop-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
   }
 }

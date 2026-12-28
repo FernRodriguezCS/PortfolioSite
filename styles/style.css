@@ -1,5 +1,10 @@
 :root {
   --global_font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Shared card border treatment (blog post, experience, projects, contact) */
+  --card-border: 1px solid rgba(120, 120, 120, 0.18);
+  --card-radius: 15px;
+  --card-shadow: 0 3px 9px rgba(28, 54, 80, 0.1);
+  --card-shadow-hover: 0 8px 22px rgba(28, 54, 80, 0.12);
 }
 
 html{
@@ -63,6 +68,6 @@ button:focus-visible{
      margin-left: 14%;
      margin-right: 0;
      border-top-left-radius: 0;
-     border-top-right-radius: 15px;
+     border-top-right-radius: var(--card-radius);
    }
 }

@@ -20,9 +20,9 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border: 0.5px solid black;
-    border-radius: 15px;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
 }
 
 #contactContainer label{
@@ -43,7 +43,8 @@ form input{
     width: 80%;
     min-height: 2.5rem;
     height: auto;
-    border: 1px solid black;
+    border: var(--card-border);
+    border-radius: 4px;
     padding: 5px;
     font-size: 20px;
 }
@@ -51,7 +52,7 @@ form input{
 textarea{
     width: 80%;
     min-height: 150px;
-    border: 1px solid black;
+    border: var(--card-border);
     border-radius: 4px;
     font-size: 20px;
     resize: vertical;
@@ -61,7 +62,14 @@ textarea{
 form button{
     width: 50%;
     height: 40px;
-    border-radius: 15px;
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+}
+
+form input:focus,
+textarea:focus{
+    outline: 3px solid cornflowerblue;
+    outline-offset: 2px;
 }
 
 @media screen and (max-Width: 1200px) {
