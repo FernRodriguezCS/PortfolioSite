@@ -9,14 +9,10 @@
     padding: 5% 0% 5% 0%;
   }
   
-  #experienceSection h3 {
-    font-size: clamp(2rem, 3vw, 3.5rem);
-  }
-  
   .timeline {
     position: relative;
     padding: 2% 0;
-    width: min(84%, 1100px);
+    width: min(96%, 1100px);
     margin: 0 auto;
     height: fit-content;
     --line-x: 50%;
@@ -38,49 +34,76 @@
   }
   
   .jobPost {
-    width: clamp(125px, 39vw, 520px);
+    box-sizing: border-box;
+    width: calc(50% - 18px);
+    padding: clamp(0.75rem, 1.5vw, 1.125rem);
     border-radius: 15px;
-    display: flex;
-    background-color: rgba(255, 255, 255, 0.259);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    container-type: inline-size;
+    background-color: #fff;
+    color: #18253a;
     position: relative;
     border: 1px solid rgba(120, 120, 120, 0.18);
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    box-shadow: 0 3px 9px #1c36501a;
   }
   
-  .jobPost h4 {
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
-  }
-  
-  .jobPost h5 {
-    font-size: clamp(0.7rem, 2vw, 1.1rem);
+  .jobHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
   }
   
   .jobPic {
-    height: 80px;
-    width: 80px;
-    border-radius: 15px;
-    margin: 2%;
-  }
-  
-  .jobInfo {
-    margin-left: 3%;
+    flex: none;
+    border-radius: 9px;
+    object-fit: cover;
   }
   
   .jobTitle {
-    margin-top: 5%;
-    margin-bottom: 0;
+    margin: 0;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    line-height: 1.2;
   }
-  
+
+  .jobRole {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    border-top: 1px solid rgba(120, 120, 120, 0.24);
+    padding: 0.65rem 0;
+  }
+
+  .jobRole:last-child {
+    padding-bottom: 0;
+  }
+
   .jobPosition {
-    margin-top: 0;
-    margin-bottom: 0;
+    margin: 0;
+    font-size: 0.95rem;
   }
   
   .jobDate {
-    margin-top: 0;
-    margin-bottom: 2%;
+    margin: 0;
+    text-align: right;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jobDuration {
+    display: block;
+    font-size: 0.75rem;
+  }
+
+  @container (max-width: 215px) {
+    .jobRole {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+
+    .jobDate {
+      text-align: left;
+    }
   }
   
   .timelineItem:nth-child(odd) .jobPost {

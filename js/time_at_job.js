@@ -1,14 +1,13 @@
 // TODO: Come back to this file
 const JOBS = [
   { company: "FWD:Dynamics", startYear: 2026, startMonth: 4 },
-  { company: "CodeNinjas", startYear: 2025, startMonth: 5 },
-  { company: "CSUB", startYear: 2026, startMonth: 7},
+  { company: "CodeNinjas", startYear: 2025, startMonth: 11 },
 ];
 
 function monthsBetween(startY, startM, endDate = new Date()) {
   const startTotal = startY * 12 + (startM - 1);
   const endTotal = endDate.getFullYear() * 12 + endDate.getMonth();
-  return Math.max(0, endTotal - startTotal);
+  return Math.max(0, endTotal - startTotal + 1);
 }
 
 function formatYearsMonths(totalMonths) {
@@ -34,8 +33,11 @@ function updateTenures() {
     if (!job) return;
 
     const months = monthsBetween(job.startYear, job.startMonth);
-    span.textContent = months;
-    span.title = formatYearsMonths(months); 
+    span.textContent =
+      months >= 12
+        ? formatYearsMonths(months)
+        : `${months} month${months !== 1 ? "s" : ""}`;
+    span.title = formatYearsMonths(months);
   });
 }
 
