@@ -4,100 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Bloody Rails is a first-person investigation game about solving a murder aboard a passenger train in the late 1800s.">
-  <meta name="theme-color" content="#080d13">
+  <meta name="theme-color" content="#090f17">
   <title>Bloody Rails — Fernando Rodriguez</title>
-
-  <link rel="stylesheet" href="bloody.css?v=20261227.2">
-  <link rel="stylesheet" href="bloodyanimations.css?v=20261227.2">
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+  <link rel="preload" href="assets/fonts/carnevalee-freakshow.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="bloody.css?v=20261227.5">
+  <link rel="stylesheet" href="bloodyanimations.css?v=20261227.5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 28 20">
+      <path d="M26 10H2m9-8-9 8 9 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 18 20">
+      <path d="M2 1v18l15-9z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
   <header class="page-header">
     <a class="home-button" href="../../index.html">
-      <span aria-hidden="true">←</span>
-      <span>Back to home</span>
+      <svg aria-hidden="true"><use href="#arrow"/></svg> Back to home
     </a>
-    <p class="project-wordmark">Bloody Rails</p>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="page-title">
       <div class="storm" aria-hidden="true">
+        <div class="station">
+          <img src="assets/platform-five.webp" alt="" width="1920" height="1080" fetchpriority="high">
+          <div class="headlamp"></div>
+          <div class="smoke"></div>
+          <div class="lightning"></div>
+        </div>
+        <div class="mist"></div>
         <div class="rain"></div>
       </div>
-      <div class="hero-layout page-width">
-        <div class="hero-copy">
-          <h1 id="page-title">Bloody <br>Rails</h1>
-          <p class="hero-description">A first-person investigation game set aboard a passenger train in the late 1800s.</p>
 
-          <a class="play-button" href="web/index.html" target="_blank" rel="noopener noreferrer" aria-label="Play in browser — opens Bloody Rails in a new tab">
-            <span class="play-button__icon" aria-hidden="true">▶</span>
-            <span>Play in browser</span>
-          </a>
-        </div>
-
-        <figure class="cover-art">
-          <img src="../../assets/images/Bloody_rails-Post.png"
-            alt="Bloody Rails cover art showing a steam locomotive against an orange sunset."
-            width="1280" height="1034" fetchpriority="high">
-        </figure>
+      <div class="hero-copy">
+        <img class="crest" src="assets/winged-engine.svg" width="268" height="68" alt="">
+        <h1 id="page-title"><span>Bloody</span> <span>Rails</span></h1>
+        <p class="hero-description">A first-person investigation game set aboard a passenger train in the late 1800s.</p>
+        <a class="play-button" href="web/index.html" target="_blank" rel="noopener noreferrer"
+          aria-label="Play in browser — opens Bloody Rails in a new tab">
+          <span class="ticket">
+            <span class="ticket-stub"><svg width="16" height="18" aria-hidden="true"><use href="#play"/></svg></span>
+            <span class="ticket-label">Play in browser</span>
+          </span>
+        </a>
       </div>
-      <button class="motion-toggle" type="button" aria-label="Pause animations" title="Pause animations" hidden>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/>
-          <path class="resume" d="M3 1l11 7-11 7z"/>
+
+      <a class="down-link" href="#the-case" aria-label="Explore the case and see the screenshots">
+        <svg viewBox="0 0 32 36" width="32" height="36" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M16 1v27m-9-9 9 9 9-9M3 20l13 13 13-13"/>
         </svg>
-      </button>
-    </section>
-
-    <section class="page-width" id="screenshots" aria-labelledby="screens-title">
-      <h2 id="screens-title">Inside the train</h2>
-      <div class="screen-gallery">
-        <button class="screen" type="button" aria-haspopup="dialog">
-          <img src="assets/passenger-car-aisle.png" alt="First-person view down a dim passenger carriage toward a door, with forest visible through the windows." width="3164" height="2070" loading="lazy">
-        </button>
-        <button class="screen" type="button" aria-haspopup="dialog">
-          <img src="assets/train-in-forest.png" alt="Elevated view of the dark train moving through a low-poly evergreen forest." width="3164" height="2070" loading="lazy">
-        </button>
-        <button class="screen" type="button" aria-haspopup="dialog">
-          <img src="assets/note-by-window.png" alt="A paper note on a table beside a curtained train window." width="3164" height="2070" loading="lazy">
-        </button>
-        <button class="screen" type="button" aria-haspopup="dialog">
-          <img src="assets/doctor-dialogue.png" alt="A conversation with the doctor, shown in a dialogue panel inside the train." width="3164" height="2070" loading="lazy">
-        </button>
-        <button class="screen" type="button" aria-haspopup="dialog">
-          <img src="assets/dining-car-passengers.png" alt="Passengers sitting in booths and at tables in the dining car." width="3164" height="2070" loading="lazy">
-        </button>
-        <button class="screen" type="button" aria-haspopup="dialog">
-          <img src="assets/empty-seat.png" alt="An empty seat beside a train window, framed by dark curtains." width="3164" height="2070" loading="lazy">
-        </button>
-        <button class="screen" type="button" aria-haspopup="dialog">
-          <img src="assets/track-loading.png" alt="A locomotive and circular track shown in a Godot preview with a 50 percent loading bar." width="3164" height="2070" loading="lazy">
-        </button>
-      </div>
-      <dialog id="viewer" aria-label="Gameplay screenshots" data-lenis-prevent>
-        <img alt="">
-        <div class="viewer-controls">
-          <button type="button" aria-label="Previous screenshot" data-step="-1">←</button>
-          <span aria-live="polite"></span>
-          <button type="button" aria-label="Next screenshot" data-step="1">→</button>
-          <button type="button" aria-label="Close gallery" autofocus>×</button>
-        </div>
-      </dialog>
+      </a>
     </section>
 
     <section class="case-section page-width" id="the-case" aria-labelledby="case-title">
       <div class="case-copy">
-        <h2 id="case-title">Five days. One murder to solve.</h2>
+        <h2 id="case-title">Five days.<br>One murder to solve.</h2>
         <p>Before the train reaches its final stop, the player must question suspects, collect clues, and take notes to discover who murdered Adrian.</p>
       </div>
+
+      <section class="gallery" id="screenshots" aria-labelledby="screens-title">
+        <div class="gallery-heading">
+          <h3 id="screens-title">Inside the train</h3>
+          <div class="gallery-controls" hidden>
+            <button type="button" data-step="-1" aria-label="Previous screenshot">
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <button type="button" data-step="1" aria-label="Next screenshot">
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <figure class="frame" hidden>
+          <button type="button" class="enlarge" aria-label="Enlarge screenshot" aria-haspopup="dialog">
+            <span class="crop"><img alt=""></span>
+            <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 13V6h7m6 0h7v7m0 6v7h-7m-6 0H6v-7"/>
+            </svg>
+          </button>
+          <figcaption aria-live="polite" aria-atomic="true">
+            <span class="caption"></span>
+            <span class="counter"></span>
+          </figcaption>
+        </figure>
+
+        <!-- All originals stay linked, even without the gallery script. -->
+        <div class="screen-gallery">
+          <a class="screen" href="assets/passenger-car-aisle.png" data-caption="The passenger car">
+            <img src="assets/passenger-car-aisle.png" alt="First-person view down a dim passenger carriage toward a door, with forest visible through the windows." width="3164" height="2070" loading="lazy">
+          </a>
+          <a class="screen" href="assets/train-in-forest.png" data-caption="Through the forest">
+            <img src="assets/train-in-forest.png" alt="Elevated view of the dark train moving through a low-poly evergreen forest." width="3164" height="2070" loading="lazy">
+          </a>
+          <a class="screen" href="assets/note-by-window.png" data-caption="A note by the window">
+            <img src="assets/note-by-window.png" alt="A paper note on a table beside a curtained train window." width="3164" height="2070" loading="lazy">
+          </a>
+          <a class="screen" href="assets/doctor-dialogue.png" data-caption="Questioning the doctor">
+            <img src="assets/doctor-dialogue.png" alt="A conversation with the doctor, shown in a dialogue panel inside the train." width="3164" height="2070" loading="lazy">
+          </a>
+          <a class="screen" href="assets/dining-car-passengers.png" data-caption="The dining car">
+            <img src="assets/dining-car-passengers.png" alt="Passengers sitting in booths and at tables in the dining car." width="3164" height="2070" loading="lazy">
+          </a>
+          <a class="screen" href="assets/empty-seat.png" data-caption="An empty seat">
+            <img src="assets/empty-seat.png" alt="An empty seat beside a train window, framed by dark curtains." width="3164" height="2070" loading="lazy">
+          </a>
+          <a class="screen" href="assets/track-loading.png" data-caption="The loading screen in Godot">
+            <img src="assets/track-loading.png" alt="A locomotive and circular track shown in a Godot preview with a 50 percent loading bar." width="3164" height="2070" loading="lazy">
+          </a>
+        </div>
+
+        <dialog id="viewer" aria-label="Gameplay screenshots" data-lenis-prevent>
+          <img alt="">
+          <div class="viewer-controls">
+            <button type="button" data-step="-1" aria-label="Previous screenshot">
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <span class="viewer-caption" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Next screenshot">
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <button type="button" class="close" aria-label="Close gallery" autofocus>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M4 20 20 4" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+          </div>
+        </dialog>
+      </section>
 
       <div class="controls-panel">
         <h3>Controls</h3>
         <dl class="controls-list">
-          <div><dt><kbd>W</kbd><kbd>S</kbd></dt><dd>Move forward and back</dd></div>
+          <div><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>Move forward and back</dd></div>
           <div><dt><kbd>E</kbd></dt><dd>Interact</dd></div>
           <div><dt><kbd>Enter</kbd></dt><dd>Advance dialogue</dd></div>
           <div><dt><kbd>Alt</kbd></dt><dd>Open or close the notebook <span>(Option on Mac)</span></dd></div>
@@ -106,13 +147,22 @@
       </div>
     </section>
 
-    <section class="contribution-section page-width" aria-labelledby="role-title">
-      <div class="contribution-copy">
+    <section class="contribution-section" id="contribution" aria-labelledby="role-title">
+      <div class="contribution-copy page-width">
         <h2 id="role-title">My contribution</h2>
         <p>I handled DevOps, backend development, and game configuration. I designed a one-way integration ladder so the team could test features together before merging them into the stable build.</p>
       </div>
 
-      <div class="workflow" aria-labelledby="workflow-title">
+      <div class="crossing" aria-hidden="true">
+        <div class="mountains"></div>
+        <div class="forest"></div>
+        <div class="train">
+          <img src="assets/express.svg" alt="" width="1024" height="128">
+        </div>
+        <div class="bridge"></div>
+      </div>
+
+      <div class="workflow page-width" aria-labelledby="workflow-title">
         <h3 id="workflow-title">The integration ladder</h3>
         <ol class="release-path">
           <li>
@@ -142,8 +192,24 @@
     <section class="timeline-section page-width" aria-labelledby="timeline-title">
       <div class="timeline-intro">
         <h2 id="timeline-title">Project timeline</h2>
+        <figure class="cover-art">
+          <div class="cover-art-frame">
+            <img src="../../assets/images/Bloody_rails-Post.png"
+              alt="Bloody Rails cover art showing a steam locomotive against an orange sunset."
+              width="1280" height="1034" loading="lazy">
+            <div class="cover-smoke" aria-hidden="true">
+              <span class="puff-stack s1"></span>
+              <span class="puff-stack s2"></span>
+              <span class="puff-stack s3"></span>
+              <span class="puff-stack s4"></span>
+              <span class="puff-rim r1"></span>
+              <span class="puff-rim r2"></span>
+              <span class="puff-rim r3"></span>
+              <span class="puff-rim r4"></span>
+            </div>
+          </div>
+        </figure>
       </div>
-
       <ol class="project-timeline">
         <li>
           <p class="timeline-date">
@@ -155,12 +221,12 @@
           <p>Our team built and presented the first playable version of Bloody Rails in Godot for our spring semester project.</p>
         </li>
         <li>
-          <p class="timeline-date">October – December 2026</p>
+          <p class="timeline-date"><time datetime="2026-10">October</time> – <time datetime="2026-12">December 2026</time></p>
           <h3>Browser release</h3>
-          <p>I brought the game to the browser with Godot’s WebAssembly export and updated the playable build on December 20.</p>
+          <p>I brought the game to the browser with Godot’s WebAssembly export and updated the playable build on <time datetime="2026-12-20">December 20</time>.</p>
         </li>
         <li>
-          <p class="timeline-date">December 2026 · In development</p>
+          <p class="timeline-date"><time datetime="2026-12">December 2026</time> · In development</p>
           <h3>Loading screen and cinematic intro</h3>
           <p>A miniature train tracks loading progress as the opening film and game world load in the background. Players can skip the intro or watch the final shot dissolve into the playable carriage.</p>
         </li>
@@ -168,28 +234,51 @@
     </section>
 
     <section class="credits-section page-width" aria-labelledby="credits-title">
-      <div>
-        <h2 id="credits-title">Special thanks</h2>
-        <p>Thank you to my teammates for helping build the original MVP during our spring 2026 semester.</p>
-      </div>
+      <img class="crest" src="assets/winged-engine.svg" width="268" height="68" alt="">
+      <h2 id="credits-title">Special thanks</h2>
+      <p>Thank you to my teammates for helping build the original MVP during our spring 2026 semester.</p>
       <ul class="credits-list">
-        <li>Audrey Flores</li>
-        <li>Brooklyn Stitt</li>
-        <li>Shanelle Malanum</li>
-        <li>Shelsey Melgar Pineda</li>
+        <li>
+          <a href="https://www.linkedin.com/in/audreymflores/" target="_blank" rel="noopener noreferrer"
+            aria-label="Audrey Flores on LinkedIn (opens in a new tab)">
+            <span>Audrey Flores</span>
+            <svg class="ext-arrow" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/brooklyn-stitt/" target="_blank" rel="noopener noreferrer"
+            aria-label="Brooklyn Stitt on LinkedIn (opens in a new tab)">
+            <span>Brooklyn Stitt</span>
+            <svg class="ext-arrow" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li><span>Shanelle Malanum</span></li>
+        <li>
+          <a href="https://www.linkedin.com/in/shelseymp/" target="_blank" rel="noopener noreferrer"
+            aria-label="Shelsey Melgar Pineda on LinkedIn (opens in a new tab)">
+            <span>Shelsey Melgar Pineda</span>
+            <svg class="ext-arrow" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
       </ul>
     </section>
   </main>
 
   <footer class="page-footer page-width">
     <a class="home-button" href="../../index.html">
-      <span aria-hidden="true">←</span>
-      <span>Back to home</span>
+      <svg aria-hidden="true"><use href="#arrow"/></svg> Back to home
     </a>
     <p>Fernando Rodriguez</p>
   </footer>
 
+  <script src="bloody.js?v=20261227.5" defer></script>
   <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js" defer></script>
-  <script src="bloodyanimations.js?v=20261227.2" defer></script>
+  <script src="bloodyanimations.js?v=20261227.5" defer></script>
 </body>
 </html>

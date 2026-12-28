@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="128" viewBox="0 0 1024 128" fill="#252427">
+  <title>Steam engine with coal tender and three coaches</title>
+  <defs>
+    <g id="wheel">
+      <circle r="19"/>
+      <circle r="15" fill="#dec499"/>
+      <g stroke="#252427" stroke-width="2">
+        <path d="M0-16v32M-16 0h32M-11-11l22 22m0-22-22 22"/>
+        <path d="M0-16v32M-16 0h32M-11-11l22 22m0-22-22 22" transform="rotate(22.5)"/>
+      </g>
+      <circle r="5"/>
+      <circle r="1.6" fill="#f6d29a"/>
+    </g>
+    <g id="truck">
+      <use href="#wheel" transform="translate(12 0) scale(.56)"/>
+      <use href="#wheel" transform="translate(40 0) scale(.56)"/>
+      <path d="M0-14h52l-5 12H5Z"/>
+      <path d="M7-9h39m-35 3h31" fill="none" stroke="#dec499"/>
+    </g>
+    <g id="windows" fill="#e7c17f">
+      <path d="M0 0h12v18H0zm16 0h12v18H16zm16 0h12v18H32zm16 0h12v18H48z"/>
+      <path d="M0-5h12v3H0zm16 0h12v3H16zm16 0h12v3H32zm16 0h12v3H48z"/>
+      <path d="M1 1h2v15H1zm16 0h3v15h-3zm17 0h2v15h-2zm16 0h4v15h-4z" fill="#805631"/>
+    </g>
+    <g id="coach">
+      <path d="M0 101h236v4H0zm5-6h228v6H5zm3-40h223v40H8zm-2-10h226l6 7v3H0v-3zm16-5h194l6 7H15Z"/>
+      <path d="M11 57h6v26h-6zm210 0h6v26h-6zM5 96h227v1H5zM12 89h215v1H12zM9 52h220v1H9z" fill="#bb9360"/>
+      <use href="#windows" x="23" y="64"/>
+      <use href="#windows" x="89" y="64"/>
+      <use href="#windows" x="155" y="64"/>
+      <use href="#truck" x="14" y="117"/>
+      <use href="#truck" x="171" y="117"/>
+      <path d="M72 104h88v9H72zm21 9h42v4H93z"/>
+    </g>
+  </defs>
+
+  <use href="#coach"/>
+  <use href="#coach" x="241"/>
+  <use href="#coach" x="482"/>
+  <path d="M0 104h1003v4H0zM725 98h115v5H725zm3-41h105v39H728zm4-2 4-10 10 1 8-6 14-1 5-3 11 4 12-1 12 6 7-1 10 11Z"/>
+  <path d="M733 62h95v29h-95zm-1 2h96" fill="none" stroke="#c0a272"/>
+  <use href="#truck" x="728" y="117"/>
+  <use href="#truck" x="782" y="117"/>
+
+  <!-- Cab, running boards, boiler and smokestack. -->
+  <path d="M831 35h67v4h-67zm4-5h52l10 5h-66zm7 9h48v54h-48zm48 16h93q8 0 8 10v19q0 8-8 8h-93z"/>
+  <path d="M847 45h13v21h-13zm18 0h18v21h-18zm-23 28h46v2h-46z" fill="#f4cf85"/>
+  <path d="M927 55V43c0-11 15-11 15 0v12zm-28 0V42q5-7 12 0v13zm49-4 2-4V30h4v17l2 4zM965 54V34l-10-17V9h32v8l-11 17v20zm-12-49h36v4h-36zM990 45h10v13h-10zm-1 13 9 9h-9z"/>
+  <path d="M967 11h18m-25 8h22m-17 8h13m-8 7v20M890 60h90m-90 2h90M917 55v32m28-32v32m34-32v32M894 80h85" fill="none" stroke="#d6b881" stroke-width="1.2"/>
+  <path d="M837 87h165v9H837zm136 9h33v14h-33zm28 0 22 29h-27v-3h20l-16-21Z"/>
+  <path d="m1004 108 5 13m-9-12 3 13" stroke="#252427" stroke-width="2"/>
+  <use href="#wheel" x="867" y="109"/>
+  <use href="#wheel" x="908" y="109"/>
+  <use href="#wheel" x="949" y="109"/>
+  <use href="#truck" transform="translate(967 119) scale(.81)"/>
+  <path d="M862 115h84l35-14" stroke="#252427" stroke-width="6" fill="none"/>
+  <path d="M862 115h84l35-14" stroke="#dfc391" stroke-width="2.5" fill="none"/>
+</svg>

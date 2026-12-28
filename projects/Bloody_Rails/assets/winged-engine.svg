@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 68" fill="#e9be7b">
+  <title>Winged locomotive</title>
+  <defs>
+    <g id="wing">
+      <path d="M0 13h92q9 0 17 8L16 17ZM18 21l76 3q8 0 13 7l-74-5ZM38 30l59 4q5 0 10 6l-55-5ZM58 39l44 5 5 5-36-5ZM79 48l23 3 4 5-17-4Z"/>
+      <path d="M56 8h45l8 6-11-4ZM98 56l6 2-1 3Z"/>
+    </g>
+  </defs>
+  <use href="#wing"/>
+  <use href="#wing" transform="translate(268) scale(-1 1)"/>
+  <g fill="none" stroke="#e9be7b" stroke-width="2">
+    <path d="M112 22V11h44v11M109 13l2-6h46l2 6M115 40h-5v7h48v-7h-5"/>
+    <path d="M115 16h6v6l-6 6ZM153 16h-6v6l6 6Z" fill="#e9be7b" stroke="none"/>
+    <circle cx="134" cy="31" r="16"/>
+    <circle cx="134" cy="31" r="12" stroke-width="1"/>
+    <circle cx="134" cy="31" r="5" fill="#e9be7b"/>
+    <path d="M112 51h44l6 12h-56ZM117 51l-4 12m9-12-2 12m8-12-1 12m7-12v12m6-12 1 12m5-12 2 12m3-12 4 12"/>
+  </g>
+  <path d="M125 1h18l-2 5h-14Zm4 6h10v6h-10ZM108 35h7v4h-7zm45 0h7v4h-7z"/>
+</svg>

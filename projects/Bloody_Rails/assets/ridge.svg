@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="320" viewBox="0 0 1600 320">
+  <title>Mountains at sunset</title>
+  <defs>
+    <pattern id="cut" width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <path d="M0 0v8" stroke="#8d6547" stroke-width="2"/>
+    </pattern>
+    <pattern id="sunset" width="2" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0h2" stroke="#e6cea1" stroke-width="2"/>
+    </pattern>
+    <path id="range" d="M0 115l36-22 21 5 22-11 64 35 18-7 76 43 28-4 34 9 99-57 18 1 72-42 22 4 37-25 71 52 16-1 69 52 40 9 39 26 77-38 40-4 85-39 48 13 41-32 16-2 22-23 75 45 30 7 74 38 26 1 66-38 27-2 65-33 9 6 47-28 32 26 38 36v205H0z"/>
+  </defs>
+  <circle cx="1015" cy="101" r="93" fill="#b15e36" opacity=".78"/>
+  <circle cx="1015" cy="101" r="93" fill="url(#sunset)"/>
+  <g fill="#b59669">
+    <path d="M708 69l50-3 12-4 159-4 96 2-85 4H806l-29 4zm167-38 46-3 23-4 66 2-49 3zm195 10 91-3 22-5 122-2-65 5-72 1-28 5zM213 62l71-7 47 2 93-5-58 7zM84 34l77-5 162 1-120 3z"/>
+    <use href="#range"/>
+  </g>
+  <path d="M353 151l66-37 19-1 49-42-21 35 22-8-3 12 60-60-12 33 13-9-4 18 10 17-49 8-48 43 13-25-15-1-39 23 22-32zm675-34 55-29 20-2 18-23 9 39-14-11-9 16-34 21 12-22zm355-20 87-42 10 3 34-16-23 19 11 11-46-9-62 51z" fill="#d3b987"/>
+  <path d="M0 115l36-22 21 5 22-11 64 35 18-7 76 43 28-4 34 9 99-57 18 1 72-42 22 4 37-25 71 52 16-1 69 52 40 9 39 26 77-38 40-4 85-39 48 13 41-32 16-2 22-23 75 45 30 7 74 38 26 1 66-38 27-2 65-33 9 6 47-28 32 26 38 36v135H0z" fill="url(#cut)" opacity=".55"/>
+  <path d="M0 184q87-58 135-37l53-5 89 47 94-13 109 20 148-52 42 17 22-2 97 43 97-21 52-22 29 1 62-26 53 20 51-3 52 20 52-15 118 12 37-20 45 6 53-24 54 2 56 52v136H0Z" fill="#99835f"/>
+  <g fill="none" stroke="#4e4535" stroke-linecap="round" stroke-width="2">
+    <path d="M753 80q12-1 18 8 4-11 14-13m14-15q7 1 13 9 6-7 13-6m-109-6q11-2 13 5 2-6 10-8"/>
+  </g>
+</svg>
