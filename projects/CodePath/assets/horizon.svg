@@ -1,0 +1,50 @@
+<svg viewBox="0 0 1600 960" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sunset">
+      <stop stop-color="#68c7fc" stop-opacity=".26"/><stop offset=".32" stop-color="#56bbfb" stop-opacity=".3"/>
+      <stop offset=".57" stop-color="#82daff" stop-opacity=".37"/><stop offset=".8" stop-color="#a3edff" stop-opacity=".35"/><stop offset="1" stop-color="#6fcaff" stop-opacity=".44"/>
+    </linearGradient>
+    <linearGradient id="distant" x2=".3" y2="1">
+      <stop stop-color="#205884"/><stop offset="1" stop-color="#4198bd"/>
+    </linearGradient>
+    <linearGradient id="near" x2="0" y2="1">
+      <stop stop-color="#123355"/><stop offset="1" stop-color="#205778"/>
+    </linearGradient>
+    <linearGradient id="haze">
+      <stop stop-color="#18406a"/><stop offset=".56" stop-color="#2875a6"/><stop offset="1" stop-color="#408ebb"/>
+    </linearGradient>
+    <path id="bird" d="M0 1Q8-3 15 3 18-3 30-5 19-1 16 7 11 1 0 1Z"/>
+    <g id="temple">
+      <path d="M0 1Q13 7 29-5 44 7 58 1L53 6H5ZM6-12Q17-8 29-18 41-8 52-12L49-8H9ZM10-23Q22-20 29-29 36-20 48-23L45-19H13Z"/>
+      <path d="M12 4h34v17H12ZM16-10h26v10H16ZM20-20h18v10H20ZM28-28l1-15 1 15Z"/>
+    </g>
+  </defs>
+  <!-- The upper banks leave the night sky clear behind the type. -->
+  <g fill="url(#sunset)">
+    <path opacity=".43" d="M696 374q69-3 81-9 21-11 56-5 26-12 54-8 43 3 88-2l153-1-150 8-60 4 26 2-64 4-30 6Z"/>
+    <path opacity=".64" d="M1251 340q37-6 83-7 12-8 26-6 14-9 52-7 68 0 84-17 28-13 49-6 19-10 55-8v27l-65 5-105 4-25 6 67 1-35 3Z"/>
+    <path opacity=".92" d="M1600 466c-51 2-59-8-95-6-12-9-34-9-74-7-22-11-66 2-98 2l-105 16 148-6 42 7-61 4 146 5 97-5Z"/>
+    <path opacity=".88" d="M530 615q28-11 75-9 37-15 82-13 47-26 59-23 63-3 76-13 61-6 151 1l-90 6 98 3-67 7-3 10-106 7 49 2-155 12Z"/>
+    <path opacity=".73" d="M2 678q75 5 173-17 41-19 89-9 67-4 142-15 46-4 93-3 105-12 213 0l-158 13 36 8-146 15-168-1-146 35H0Z"/>
+  </g>
+  <g fill="#0b2645" opacity=".9">
+    <use href="#bird" transform="translate(820 307) rotate(-12) scale(.95)"/>
+    <use href="#bird" transform="translate(774 340) rotate(10) scale(.68)"/>
+    <use href="#bird" transform="translate(864 329) rotate(8) scale(.46)"/>
+    <use href="#bird" transform="translate(1460 395) rotate(11) scale(1.16)"/>
+    <use href="#bird" transform="translate(1510 368) rotate(-19) scale(.71)"/>
+    <use href="#bird" transform="translate(1524 408) rotate(-8) scale(.55)"/>
+  </g>
+  <path fill="url(#haze)" d="M0 609l55-18 50 30 39 9 47 34 73 31 61 23 100 29 89-32 63-4 70-53 43-14 66-32 32 20 29-8 46 31 34-1 79 39 105-31 58-56 35-4 28-29 19 9 86 6 60 35 44 1 43-16 47-27 30 4 23-18 38-6 35-44 19-7v450H0Z"/>
+  <path fill="url(#distant)" d="M0 600l56 32 61 13 80 30 193 78 40-8 82 1 88 23 130-27 52-27 33 1 47-30 51-15 35 15 80 19 66-25 27-37 18 2 76-84 43-21 41-36 13 6 29-23 35 34 36 16 43 59 53 44 32 10 43 21 34 6v286H0Z"/>
+  <path fill="#92eeff" opacity=".42" d="M547 797l258-76 130-1 105-19 96-6-50 8 162 4-144 6-178 25-66-3ZM1349 643l150-19 101 3v18l-226-6Z"/>
+  <g fill="url(#near)">
+    <path d="M0 572l29 17 31 28 24 37 40 19 45 12 64 39 49 6 60 28 57 9 63 31 35 12 49 31 48 5 34 9 95 45H0ZM349 906l186-88 56-2 89-33 100-2 33-22 26 10 49-25 34-5 47-34 45 1 54 35 122 6 52-29 34 15 52-40 30-13 24-28 11-29 48-39 23-8 37-16 48-50 51-19v451H349Z"/>
+  </g>
+  <g fill="#102f50">
+    <use href="#temple" transform="translate(1414 599) scale(1.47)"/>
+    <path d="M1398 639l29-20 25 5 23-11 32-3 57 43-111 6Z"/>
+    <use href="#temple" transform="translate(637 795) scale(.82)"/>
+  </g>
+  <path fill="#86dcfa" opacity=".2" d="M192 811l168-14 146 15 104 4 122 18-47-1 99 24-217-28-103 5-148-12ZM1045 841l99-23 108-12 86-31 64-1 101-19-54 35-118 5-54 12-49 13Z"/>
+</svg>

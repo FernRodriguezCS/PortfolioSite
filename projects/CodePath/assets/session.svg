@@ -1,0 +1,36 @@
+<svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="halo"><stop stop-color="#795998"/><stop offset="1" stop-color="#36376d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="paper" x2=".25" y2="1">
+      <stop stop-color="#fff6e6"/><stop offset="1" stop-color="#ffd698"/>
+    </linearGradient>
+    <path id="star" d="M0-12Q1-1 11 0 1 1 0 12-1 1-11 0-1-1 0-12Z" fill="#ffe8ad"/>
+    <rect id="sheet" x="139" y="82" width="268" height="359" rx="17" stroke="#171938" stroke-width="6"/>
+  </defs>
+  <circle cx="280" cy="276" r="272" fill="url(#halo)"/>
+  <circle cx="280" cy="276" r="246" fill="none" stroke="#918fdc" stroke-opacity=".38" stroke-dasharray="3 9"/>
+  <use href="#sheet" transform="rotate(13 271 264) translate(30 -2)" fill="#847ecd"/>
+  <use href="#sheet" transform="rotate(-19 271 264) translate(-15 16)" fill="#ff855a"/>
+  <g transform="rotate(-5 271 264)">
+    <use href="#sheet" fill="url(#paper)"/>
+    <path fill="#32375b" d="M214 100V76Q212 62 228 62H247a25 25 0 0 1 50 0H318Q332 62 332 76v24Z"/>
+    <circle cx="272" cy="62" r="8" fill="#acaae0"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M183 150h146" stroke="#272348" stroke-width="17"/>
+      <path d="M185 219h103m-103 64h103" stroke="#444168" stroke-width="11"/>
+      <path d="M185 343h170m-170 21h152m-152 21h96" stroke="#bc8780" stroke-width="7"/>
+    </g>
+    <rect x="309" y="196" width="48" height="48" rx="12" fill="#82d4ae"/>
+    <rect x="309" y="257" width="48" height="48" rx="12" fill="#ff996f"/>
+    <path d="M340 213a11 11 0 1 0 0 14m-21 44 7 20 7-15 7 15 7-20" stroke="#232546" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  </g>
+  <g transform="translate(467 254) rotate(40)" stroke="#191a38" stroke-width="5" stroke-linejoin="round">
+    <path d="M-23 0v185l23 54 23-54V0Z" fill="#ffb245"/>
+    <path d="M-23 185h46L0 239Z" fill="#ffeac2"/>
+    <path d="M-9 222H9L0 239Z" fill="#191a38"/>
+    <path d="M-22 21H22V-9Q22-26 6-26H-6Q-22-26-22-9Z" fill="#fb6777"/>
+    <path d="M10 26V180" stroke="#f68546" stroke-width="12"/>
+    <path d="M-24 1H24v21h-48Z" fill="#a49ce3"/>
+  </g>
+  <use href="#star" x="65" y="201"/><use href="#star" x="467" y="381"/><use href="#star" x="175" y="58"/><use href="#star" x="302" y="490"/>
+</svg>

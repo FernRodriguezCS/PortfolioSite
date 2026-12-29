@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 530" fill="#ddf6ff">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      use {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: twinkle 4.6s ease-in-out infinite;
+      }
+      use:nth-of-type(2n) { animation-duration: 3.4s; animation-delay: -1.2s; }
+      use:nth-of-type(3n) { animation-duration: 5.3s; animation-delay: -2.6s; }
+      use:nth-of-type(4n + 1) { animation-delay: -3.4s; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: .25; scale: .65; }
+      36% { opacity: .58; scale: .87; }
+      53% { opacity: 1; scale: 1.24; }
+      72% { opacity: .62; scale: .92; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#c8f8ff" stop-opacity=".62"/>
+      <stop offset=".35" stop-color="#6cd8ff" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#6cd8ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark">
+      <circle r="14" fill="url(#halo)"/>
+      <path d="M0-7.5Q.64-.7 5.8 0Q.64.7 0 7.5Q-.64.7-5.8 0Q-.64-.7 0-7.5Z" fill="#fff"/>
+    </g>
+    <pattern id="specks" width="285" height="217" patternUnits="userSpaceOnUse">
+      <g opacity=".82">
+        <circle cx="24" cy="56" r=".89"/><circle cx="66" cy="70" r=".55"/><circle cx="86" cy="145" r="1.1"/>
+        <circle cx="140" cy="51" r=".56"/><circle cx="225" cy="64" r=".85"/><circle cx="255" cy="76" r=".63"/>
+        <circle cx="150" cy="189" r=".69"/><circle cx="216" cy="142" r=".72"/><circle cx="175" cy="95" r=".57"/>
+        <circle cx="39" cy="201" r="1"/><circle cx="16" cy="123" r=".62"/><circle cx="267" cy="206" r=".52"/>
+        <circle cx="159" cy="17" r=".53"/><circle cx="97" cy="23" r=".88"/><circle cx="119" cy="122" r=".56"/>
+      </g>
+    </pattern>
+  </defs>
+  <path fill="url(#specks)" d="M0 0h940v530H0z"/>
+  <use href="#spark" x="135" y="154"/><use href="#spark" x="386" y="85"/>
+  <use href="#spark" x="272" y="406"/><use href="#spark" x="728" y="184"/>
+  <use href="#spark" transform="translate(896 291) scale(.63)"/><use href="#spark" transform="translate(505 264) scale(.66)"/>
+  <use href="#spark" transform="translate(652 398) scale(.71)"/><use href="#spark" transform="translate(179 283) scale(.59)"/>
+  <use href="#spark" transform="translate(53 58) scale(.47)"/>
+  <use href="#spark" transform="translate(216 101) scale(.64)"/>
+  <use href="#spark" transform="translate(638 58) scale(.72)"/>
+  <use href="#spark" transform="translate(844 137) scale(.94)"/>
+  <use href="#spark" transform="translate(466 368) scale(.71)"/>
+  <use href="#spark" transform="translate(794 442) scale(.56)"/>
+  <use href="#spark" transform="translate(78 326) scale(.92)"/>
+  <use href="#spark" transform="translate(572 158) scale(.54)"/>
+  <use href="#spark" transform="translate(323 234) scale(.61)"/>
+</svg>

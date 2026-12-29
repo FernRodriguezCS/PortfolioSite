@@ -1,0 +1,34 @@
+<svg viewBox="0 0 1600 410" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#103456"/><stop offset="1" stop-color="#092538"/></linearGradient>
+    <path id="fir" d="M0-119l5 26-2-1 7 11-4-2 4 9-3-2 8 17-6-3 7 10-4-2 11 16-10-4 6 9-4-1 10 13-12-4 6 8-4-1 12 13-12-3 4 4L3-10 3 5h-6v-15l-20 5 6-6-12 3 15-14-8 2 12-11-13 4 12-16-8 4 10-16-6 2 6-10-6 2 11-20-6 4 7-15-4 2 5-12-2 1Z"/>
+    <g id="grove">
+      <use href="#fir" transform="translate(7) scale(.58 .92)"/><use href="#fir" transform="translate(29 4) scale(.32 .48)"/>
+      <use href="#fir" transform="translate(45 3) scale(.63 1.17)"/><use href="#fir" transform="translate(58 1) scale(.56 .74)"/>
+      <use href="#fir" transform="translate(83 3) scale(.41 .84)"/><use href="#fir" transform="translate(104) scale(.4 .53)"/>
+      <use href="#fir" transform="translate(121 1) scale(.54 .91)"/>
+    </g>
+    <g id="forest">
+      <use href="#grove"/><use href="#grove" transform="translate(134 7) scale(.73 .64)"/>
+      <use href="#grove" transform="translate(233 6) scale(.58 .5)"/><use href="#grove" transform="translate(312 4) scale(.38 .34)"/>
+      <use href="#grove" transform="translate(362 5) scale(.45 .56)"/><use href="#grove" transform="translate(419 7) scale(.52 .41)"/>
+    </g>
+  </defs>
+  <path fill="url(#hill)" d="M0 123Q122 151 192 213L350 231 489 292 673 294 778 273 857 298 979 273 1120 274 1209 239 1281 248 1371 209 1446 191 1600 127V410H0Z"/>
+  <g fill="#103456">
+    <use href="#forest" transform="matrix(.86 .29 0 .72 -13 134)"/>
+    <use href="#forest" transform="matrix(-1 .34 0 .85 1604 128)"/>
+    <use href="#forest" transform="matrix(.69 .01 0 .35 434 300)"/>
+  </g>
+  <g fill="#0b2a45">
+    <path d="M0 142l89 12 111 83 94 17 89 39 162 36 136-9 99 18 78-30 160-29 77 28 115-33 91 27 87-60 102-34 110-42v255H0Z"/>
+    <use href="#forest" transform="matrix(-1 .4 0 1 1615 157)"/>
+    <use href="#forest" transform="matrix(.9 .41 0 .91 -15 153)"/>
+    <use href="#forest" transform="matrix(-.6 .06 0 .39 1181 307)"/>
+  </g>
+  <g fill="#061d33">
+    <use href="#forest" transform="matrix(1.6 .45 0 1.4 -34 196)"/>
+    <use href="#forest" transform="matrix(-1.14 .36 0 1.42 1622 198)"/>
+    <path d="M0 177l116 59 101 25 90 38 109 17 90 23 132-4 161 16 91-24 113-14 131-4 108-29 67 6 91-24 100-51L1600 165V410H0Z"/>
+  </g>
+</svg>

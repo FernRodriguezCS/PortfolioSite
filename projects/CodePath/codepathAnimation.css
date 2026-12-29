@@ -1,0 +1,126 @@
+html.lenis, html.lenis body { height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) { scroll-behavior: smooth; }
+
+  /* The moon and distant peaks linger behind the turning garden. */
+  .hero { --drift: 0px; }
+  .stars { transform: translateY(calc(var(--drift) * .46)); }
+  .sun { transform: translateY(calc(var(--drift) * .33)); }
+  .horizon { transform: translateY(calc(var(--drift) * .17)); }
+  .foothills { transform: scale(var(--forest-scale, 1)); transform-origin: bottom; }
+  .intro { transform: translateY(calc(var(--drift) * -.12)); }
+  .garden canvas, .still { transform: translateY(calc(var(--drift) * .09)); }
+  .intro > * { animation: settle .78s cubic-bezier(.2,.8,.2,1) backwards; }
+  .intro h1 { animation-delay: .07s; }
+  .map-preview video.is-playing { opacity: 1; }
+
+  .question, .feature { --arrival: 0; }
+  .question h2 { transform: translateY(calc(var(--arrival) * 3rem)); }
+  .question > div { transform: translateY(calc(var(--arrival) * 5rem)); }
+  .shot {
+    --turn: 0deg;
+    transform-origin: center 20%;
+    transform: perspective(1400px) translateY(calc(3rem * var(--arrival)))
+               rotateX(calc(15deg * var(--arrival))) scale(calc(1 - .15 * var(--arrival)));
+  }
+  .map .shot { transform-origin: center top; }
+  .spread .shot { rotate: calc(var(--turn) * var(--arrival)); }
+  .pace .shot { --turn: -5deg; }
+  .card .shot { --turn: 6deg; }
+  .feature figcaption { transform: translateY(calc(var(--arrival) * 1.2rem)); }
+
+  /* The three slabs are painted back to front. Keep both routes connected. */
+  .blueprint { --spread: 0px; --round-trip: 2.15s; }
+  .layer:nth-of-type(1) { translate: 0 var(--spread); }
+  .layer:nth-of-type(3) { translate: 0 calc(-1 * var(--spread)); }
+  .routes > path {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    transform: scaleY(var(--route-scale, 1));
+  }
+  .packet { animation: transfer var(--round-trip) linear infinite; }
+  .packet.return { animation-delay: calc(var(--round-trip) * -.5); }
+  .gate-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: confirm var(--round-trip) ease-out infinite;
+  }
+  .verified {
+    stroke-dasharray: 48;
+    animation: check-access var(--round-trip) ease-in-out infinite;
+  }
+
+  .motion-ready .timeline::before {
+    background: linear-gradient(#0db88f, var(--accent) var(--travel, 0px), var(--line) var(--travel, 0px));
+  }
+  .motion-ready .timeline li::before { transition: box-shadow .35s, background .35s, scale .35s; }
+  .motion-ready .timeline li:not(.reached)::before {
+    background: #487494;
+    box-shadow: 0 0 0 6px var(--ink), 0 0 0 7px #48749488;
+  }
+  .motion-ready .timeline li.current::before {
+    background: white;
+    scale: 1.2;
+    box-shadow: 0 0 0 5px var(--ink), 0 0 0 6px var(--accent), 0 0 24px 5px #8eecff70;
+  }
+  .motion-ready .timeline h3 { transition: color .35s; }
+  .motion-ready .timeline li.current h3 { color: var(--accent); }
+  .motion-ready .stones circle:not(.reached) { fill: #487494; }
+  /* On narrow screens the guide follows the dates directly. */
+  @media (max-width: 800px), (max-aspect-ratio: 9/11) {
+    .motion-ready .timeline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .85rem;
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 50%;
+      background: var(--ink) url("assets/ninja.svg") 40% center / 78% auto no-repeat;
+      transform: translate(-50%, calc(-50% + var(--travel, 0px)));
+      pointer-events: none;
+    }
+  }
+  .credits { --rise: 0; }
+  .credits::before { transform: translateY(calc(var(--rise) * -7rem)); }
+  .credits::after { transform: translateY(calc(var(--rise) * 5rem)); }
+  .credits .wrap > img { transform: translateY(calc(var(--rise) * -2rem)) rotate(calc(var(--rise) * -32deg)); }
+
+  .icon, .studio, .credits a, .layer { transition: transform .28s, scale .28s, color .28s, filter .28s; }
+  @media (hover: hover) {
+    .back:hover .icon { transform: translateY(.28rem); }
+    .end a:hover .icon { transform: translateY(.28rem); }
+    .credits h2 a:hover { color: white; }
+    .credits h2 a:hover .icon, .studio:hover .icon { transform: translateY(.2rem); }
+    .garden.ready:hover figcaption .icon { transform: rotate(-18deg); }
+    .architecture-grid:has(.stack div:nth-child(1):hover) .layer:nth-of-type(3),
+    .architecture-grid:has(.stack div:nth-child(2):hover) .layer:nth-of-type(2),
+    .architecture-grid:has(.stack div:nth-child(3):hover) .layer:nth-of-type(1) {
+      filter: drop-shadow(0 9px 6px #0e293742) saturate(1.45);
+    }
+  }
+}
+
+@keyframes settle {
+  from { translate: 0 1.6rem; opacity: .5; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+/* Both rails share one animation. The return rail faces up. */
+@keyframes transfer {
+  0% { transform: translateY(calc(-1 * var(--spread))); opacity: 0; }
+  3%, 44% { opacity: 1; }
+  18%, 27% { transform: translateY(166px); }
+  47%, 100% { transform: translateY(calc(332px + var(--spread))); opacity: 0; }
+}
+@keyframes confirm {
+  0%, 17% { transform: scale(.85); opacity: 0; }
+  19% { opacity: .88; }
+  37%, 100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes check-access {
+  0%, 16% { stroke-dashoffset: 48; }
+  27%, 94% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}

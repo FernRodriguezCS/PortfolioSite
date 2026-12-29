@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061d33">
+  <meta name="description" content="How I built CodePath to help instructors at Code Ninjas Bakersfield pick up each student’s last lesson and spot concepts that need more practice.">
+  <title>CodePath — Fernando Rodriguez</title>
+  <link rel="icon" href="assets/ninja.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="codepath.css">
+  <link rel="stylesheet" href="codepathAnimation.css">
+  <script defer src="vendor/lenis.min.js"></script>
+  <script defer src="codepathAnimation.js"></script>
+  <script defer src="vendor/three.r160.min.js"></script>
+  <script defer src="garden.js?v=2"></script>
+  <script defer src="gardenAnimation.js?v=2"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M12 3v18m-7-7 7 7 7-7"/>
+    </symbol>
+    <symbol id="orbit" viewBox="0 0 32 26">
+      <path d="M7 9C-1 12 0 18 12 19m8 0c11-1 15-7 5-10M9 15l4 4-4 4"/>
+      <circle cx="16" cy="10" r="6"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead wrap">
+    <a class="back" href="../../index.html#projectSection">
+      <svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg>Portfolio
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="sun" aria-hidden="true"></div>
+      <div class="horizon" aria-hidden="true"></div>
+      <div class="foothills" aria-hidden="true"></div>
+
+      <div class="hero-inner wrap">
+        <div class="intro">
+          <a class="studio" href="https://www.codeninjas.com/locations/en-us/ca/bakersfield/coding-school-cn-771.html" target="_blank" rel="noopener noreferrer">
+            <img src="assets/ninja.svg" width="35" height="30" alt="">Code Ninjas Bakersfield
+            <svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <h1 id="title">CodePath</h1>
+        </div>
+        <figure class="garden">
+          <img class="still" src="assets/sky-garden.webp" alt="A ninja beneath a lantern-lit pagoda on a floating garden island, inspired by CodePath’s belt map.">
+          <canvas tabindex="-1" role="img" aria-label="A ninja in a teal scarf stands at a lantern-lit dojo on a floating island. Drag or use the left and right arrow keys to rotate. Home resets the view."></canvas>
+          <figcaption><svg class="icon" aria-hidden="true"><use href="#orbit"/></svg>Drag to rotate</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="features wrap chapter" id="features" aria-labelledby="feature-title">
+      <header class="question">
+        <h2 id="feature-title">What CodePath does</h2>
+        <div>
+          <p class="lead">At Code Ninjas Bakersfield, a student might work with a different instructor every visit. I built CodePath to keep a searchable lesson history alongside each student’s belt progress. The next instructor can see what the student tried and where they got stuck.</p>
+          <p class="privacy">All examples use fictional student records.</p>
+        </div>
+      </header>
+
+      <figure class="feature map">
+        <div class="shot map-preview">
+          <img src="assets/belt-map.webp" width="1684" height="1000" loading="lazy" alt="Six floating islands on the student map, from white belt to purple, with a ninja for each student.">
+          <video data-src="assets/belt-map-idle.mp4" preload="none" muted playsinline loop aria-hidden="true"></video>
+        </div>
+        <figcaption>
+          <h3>Find a student’s level</h3>
+          <p>CodePath turns the studio’s Sensei roster into a map. Each island represents a belt. An instructor can search by name as a student arrives or open an island to see who’s working on the same level.</p>
+        </figcaption>
+      </figure>
+
+      <div class="spread">
+        <figure class="feature pace">
+          <img class="shot" src="assets/activity-times.webp" width="880" height="1264" loading="lazy" alt="Time per activity ranked by belt, with a switch to compare levels instead.">
+          <figcaption>
+            <h3>Spot a sticking point</h3>
+            <p>The chart compares median calendar days per activity across belts or levels. When a level takes longer for several students, we look for a concept the lessons assume but never explain.</p>
+          </figcaption>
+        </figure>
+        <figure class="feature card">
+          <img class="shot" src="assets/session-card.webp" width="1316" height="1918" loading="lazy" alt="A green belt session card with C beside level 2 and W beside level 3, followed by a note for the next instructor.">
+          <figcaption>
+            <h3>Teach problem-solving</h3>
+            <p>A student can memorize a loop without knowing when it stops. With this session note, the next instructor can ask <strong>“When will the loop stop?”</strong> and have the student test their prediction by running the code.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <figure class="feature archive">
+        <img class="shot" src="assets/archive.webp" width="1578" height="566" loading="lazy" alt="Session Card Archive with a search box, date filter and PDF preview and download links for each demo card.">
+        <figcaption>
+          <h3>Keep the lesson history</h3>
+          <p>Instructors use session cards to record how a student solved a problem and which ideas keep coming up across lessons. Anyone on the teaching team can search by student or date to reopen the original PDF.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="architecture" class="architecture chapter" aria-labelledby="architecture-title">
+      <div class="wrap architecture-grid">
+        <div class="blueprint">
+          <svg aria-hidden="true" viewBox="0 -50 500 620" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <defs>
+              <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+                <path d="M0 0 48 24M0 24 48 0" stroke="#7ca8c4" stroke-width=".85"/>
+              </pattern>
+              <radialGradient id="fade">
+                <stop offset=".6" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+              </radialGradient>
+              <mask id="grid-edge">
+                <ellipse cx="250" cy="260" rx="365" ry="345" fill="url(#fade)" stroke="none"/>
+              </mask>
+              <linearGradient id="polish" x2=".3" y2="1">
+                <stop stop-color="white" stop-opacity=".42"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+              </linearGradient>
+              <g id="slab">
+                <path d="M40 0v20l210 103 210-103V0" fill="#10375a"/>
+                <path d="M40 0v20l210 103v-20Z" fill="#205277"/>
+                <path d="M40 0 250-103 460 0 250 103Z" fill="currentColor" stroke="#0a3456"/>
+                <path d="M40 0 250-103 460 0 250 103Z" fill="url(#polish)" stroke="#0a3456"/>
+                <path d="M59 0 250-94 441 0 250 94Z" stroke="#fff" stroke-opacity=".54"/>
+                <path d="M40 0v20l210 103 210-103V0L250 103 40 0Zm210 103v20" stroke="#0a3456"/>
+                <g stroke-linecap="round">
+                  <path d="m68 24 56 27.5m8 4 10 5" stroke="currentColor" stroke-width="4"/>
+                  <path d="m377 51 5-2.5m7-3.5 5-2.5m7-3.5 5-2.5" stroke="currentColor" stroke-width="5"/>
+                  <path d="M80 0h42l24 12h16M104-12h25l24-12m267 24h-42l-24-12h-16m58 24h-25l-24 12" stroke="#13385e" opacity=".38"/>
+                </g>
+                <g fill="white" stroke="#0a3456">
+                  <circle cx="162" cy="12" r="3"/><circle cx="153" cy="-24" r="3"/>
+                  <circle cx="338" cy="-12" r="3"/><circle cx="347" cy="24" r="3"/>
+                </g>
+                <circle cx="40" cy="10" r="8" fill="white" stroke="#0067be" stroke-width="4"/>
+                <circle cx="460" cy="10" r="8" fill="white" stroke="#057f69" stroke-width="4"/>
+              </g>
+              <g id="packet" stroke="currentColor">
+                <path d="M0-37V0" opacity=".18" stroke-width="10" stroke-linecap="round"/>
+                <path d="M0-24V0" opacity=".68" stroke-width="5" stroke-linecap="round"/>
+                <circle r="16" fill="currentColor" stroke="none" opacity=".18"/>
+                <circle r="9" fill="currentColor" stroke="white" stroke-width="3"/>
+              </g>
+            </defs>
+            <rect x="-90" y="-70" width="680" height="660" mask="url(#grid-edge)" fill="url(#grid)" stroke="none" opacity=".35"/>
+            <g class="layer" transform="translate(0 416)">
+              <use href="#slab" color="#56d8bc"/>
+              <g transform="translate(250 27)" stroke="#073549">
+                <path d="M-57-40v47a57 25 0 0 0 114 0v-47" fill="#a7f4dd"/>
+                <path d="M-57-25a57 25 0 0 0 114 0M-57-10a57 25 0 0 0 114 0"/>
+                <ellipse cy="-40" rx="57" ry="25" fill="#ecfff7"/>
+              </g>
+            </g>
+            <g class="layer" transform="translate(0 250)">
+              <use href="#slab" color="#ff995b"/>
+              <g transform="translate(-14 8)">
+                <path d="M226 31h88c25 0 30-29 7-36 6-26-24-45-44-30-20-40-81-22-77 20-37-1-40 46-4 46Z" fill="#ffe7ca" stroke="#3c2540" stroke-width="3"/>
+                <path d="M196 14h80m-49-13h62" stroke="#d4492c" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(291 20)">
+                <path d="M0-36Q16-25 34-24C34 8 29 26 0 40-29 26-34 8-34-24Q-16-25 0-36Z" fill="#10375a" stroke="#fff" stroke-width="3"/>
+                <path class="verified" d="m-15 1 10 10 21-23" fill="none" stroke="#6effde" stroke-width="7" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="layer" transform="translate(0 84)">
+              <use href="#slab" color="#65c7ff"/>
+              <g transform="matrix(1 .49 -1 .49 250 0)" stroke="#0e2937" stroke-width="3">
+                <rect x="-76" y="-65" width="152" height="130" rx="10" fill="#f6fdff"/>
+                <path d="M-76-39H76M-60-52h6m6 0h6m6 0h6"/>
+                <path d="m-23-8-21 20 21 20m46-40 21 20-21 20M8-15-8 39" stroke-width="8"/>
+              </g>
+            </g>
+            <g class="routes" stroke-width="3" stroke-linecap="round">
+              <path d="M40 94V426" stroke="#0067be" stroke-dasharray="2 7"/>
+              <path d="M460 426V94" stroke="#057f69" stroke-dasharray="2 7"/>
+              <path class="direction" d="m32 170 8 8 8-8m-16 166 8 8 8-8" stroke="#0067be"/>
+              <path class="direction" d="m452 184 8-8 8 8m-16 166 8-8 8 8" stroke="#057f69"/>
+              <circle class="gate-pulse" cx="40" cy="260" r="10" stroke="#0067be"/>
+              <g transform="translate(40 94)" color="#0067be">
+                <g class="packet"><use href="#packet"/></g>
+              </g>
+              <g transform="translate(460 426) rotate(180)" color="#057f69">
+                <g class="packet return"><use href="#packet"/></g>
+              </g>
+            </g>
+          </svg>
+          <div class="legend"><span>↓ Request</span><span>Studio access</span><span>↑ Response</span></div>
+        </div>
+        <div>
+          <h2 id="architecture-title">How it’s hosted</h2>
+          <p class="lead">When a student walks in, their instructor needs a quick lookup. CodePath filters the roster in the browser and checks access on the server before sharing student records.</p>
+          <dl class="stack">
+            <div>
+              <dt>React &amp; TypeScript</dt>
+              <dd>Cloudflare serves the React app. Once the roster loads, typing a name updates the map without a round trip to the server for each keystroke.</dd>
+            </div>
+            <div>
+              <dt>Cloudflare Workers &amp; Express</dt>
+              <dd>A Worker runs the Express API, which checks the instructor’s sign-in and current role at the studio. The API limits record searches and PDF downloads to that studio.</dd>
+            </div>
+            <div>
+              <dt>Neon &amp; PostgreSQL</dt>
+              <dd>Neon stores the roster snapshots from Sensei and the session cards instructors write. Cloudflare Hyperdrive keeps a pool of database connections ready for the Worker to reuse.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="history wrap chapter" id="timeline" aria-labelledby="timeline-title">
+      <div class="history-title">
+        <h2 id="timeline-title">Release history</h2>
+        <p class="lead">CodePath began as a roster mockup. By December, instructors could look up what happened in a student’s last session.</p>
+        <svg class="trail" aria-hidden="true" viewBox="0 0 480 230">
+          <defs>
+            <linearGradient id="dawn" x2="0" y2="1">
+              <stop stop-color="#eefffc"/><stop offset="1" stop-color="#8eecff"/>
+            </linearGradient>
+            <linearGradient id="ridge" x2="0" y2="1">
+              <stop stop-color="#184e73"/><stop offset="1" stop-color="#061d33"/>
+            </linearGradient>
+            <path id="tree" d="m0-58 9 26-4-2 10 20-6-2L19 0h-38l10-16-6 2 10-20-4 2Z"/>
+          </defs>
+          <circle cx="323" cy="89" r="74" fill="url(#dawn)"/>
+          <path fill="#b1dfff" d="m168 89 76-8 49 5Zm202-34 54-8 46 6Z"/>
+          <path fill="#187abf" d="m0 148 90-47 28 14 62-56 87 62 35-21 31 17 59-51 88 59v74H0Z"/>
+          <path fill="url(#ridge)" d="m0 113 60 18 67-20 58 22 44-48 59 26 65-24 66 15 61-36v163H0Z"/>
+          <g fill="#103456">
+            <use href="#tree" x="128" y="156"/><use href="#tree" x="152" y="164"/>
+            <use href="#tree" transform="translate(111 156) scale(.66)"/>
+            <use href="#tree" x="380" y="132"/><use href="#tree" x="460" y="106"/>
+            <use href="#tree" transform="translate(356 129) scale(.65)"/>
+          </g>
+          <path fill="#061d33" d="M0 160Q93 131 148 151T300 119Q358 136 480 86v144H0Z"/>
+          <path d="M35 168 103 149 172 166 240 140 308 121 377 130 445 100" stroke="#60eddb" stroke-width="2" stroke-dasharray="3 6" fill="none"/>
+          <g fill="#8eecff" stroke="#061d33" stroke-width="3" class="stones">
+            <circle cx="35" cy="168" r="7"/><circle cx="103" cy="149" r="7"/>
+            <circle cx="172" cy="166" r="7"/><circle cx="240" cy="140" r="7"/>
+            <circle cx="308" cy="121" r="7"/><circle cx="377" cy="130" r="7"/>
+            <circle cx="445" cy="100" r="7"/>
+          </g>
+          <g class="traveler">
+            <path d="m-8-25-5 14m21-14 6 14" stroke="#0b1323" stroke-width="12" stroke-linecap="round"/>
+            <circle cy="-27" r="14" fill="#102f50"/>
+            <path d="M12-35Q-5-31-21-39T-52-35Q-38-37-30-29T10-25Z" fill="#0db88f"/>
+            <circle cy="-49" r="22" fill="#071526" stroke="#568eae" stroke-width="2"/>
+            <path d="M-21-48q-8-8-15-4 4 6 10 5-6 2-6 9 8-1 11-10" fill="#071526"/>
+            <path fill="#fff2d1" d="M-18-54Q0-50 21-54L21-44Q1-46-18-44Z"/>
+            <path fill="#071526" d="m-10-51 10 2q-5 5-10-2m28 0-10 2q6 5 10-2"/>
+          </g>
+        </svg>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-08-09">August 9, 2026</time>
+          <h3>Roster prototype</h3>
+          <p>Designed the first roster layout with a search field and a belt filter.</p>
+        </li>
+        <li>
+          <time datetime="2026-09-25">September 25, 2026</time>
+          <h3>Family portal design</h3>
+          <p>Explored a parent view for projects and session updates. The release focused on instructors.</p>
+        </li>
+        <li>
+          <time datetime="2026-12-19">December 19, 2026</time>
+          <h3>Digital session cards</h3>
+          <p>Added a PDF archive beside the progress map and separate marks for work in progress and completed levels.</p>
+        </li>
+        <li>
+          <time datetime="2026-12-21">December 21, 2026</time>
+          <h3>Cloudflare deployment</h3>
+          <p>Deployed the Express API to a Cloudflare Worker and configured Cloudflare to serve the web app.</p>
+        </li>
+        <li>
+          <time datetime="2026-12-22">December 22, 2026</time>
+          <h3>Sensei roster integration</h3>
+          <p>Connected the production API to Sensei roster snapshots so the map shows current levels and promotions.</p>
+        </li>
+        <li>
+          <time datetime="2026-12-23">December 23, 2026</time>
+          <h3>Database connection fix</h3>
+          <p>Fixed stalled requests by closing each database client after its query or transaction. Hyperdrive manages the connection pool.</p>
+        </li>
+        <li>
+          <time datetime="2026-12-24">December 24, 2026</time>
+          <h3>Activity history preserved</h3>
+          <p>Updated the sync to preserve previous activity times when a Sensei update omits them.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="credits">
+    <div class="wrap">
+      <img src="assets/ninja.svg" width="47" height="40" alt="">
+      <h2>Special thanks to <a href="https://www.linkedin.com/in/emiliano-lucas-chavez-7a6b8a304/" target="_blank" rel="noopener noreferrer">Sensei Emiliano<svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg></a></h2>
+      <div class="end">
+        <span>Fernando Rodriguez</span>
+        <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
